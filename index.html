@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALCOVE & ASH — Kitchen, Listening Bar & Boutique Suites</title>
+  <meta name="description" content="An intimate 12-suite gastronomic sanctuary where artisanal wood-fired dining, an underground vinyl listening bar, and minimalist Japandi living converge under one roof.">
+  <meta name="keywords" content="boutique hotel, wood-fired restaurant, listening bar, vinyl lounge, micro-hotel, stay and dine, gastronomic retreat">
+  
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ALCOVE & ASH — Kitchen, Listening Bar & Boutique Suites">
+  <meta property="og:description" content="Feast into the night. Wake up in serene luxury. No cab rides home.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80">
+  <meta name="theme-color" content="#0a0a0c">
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5a968' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='12 2 2 7 12 12 22 7 12 2'/><polyline points='2 17 12 22 22 17'/><polyline points='2 12 12 17 22 12'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#e5a968',
+              'gold-hover': '#f3be82',
+              amber: '#c67d3e',
+              cream: '#f4ede4',
+              dark: '#0a0a0c',
+              secondary: '#121217',
+              card: '#16161c',
+              'card-hover': '#1d1d25'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-[#0a0a0c] text-[#f8f7f5] antialiased selection:bg-amber-500/30 selection:text-white relative">
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ==========================================================================
+       1. STICKY NAVBAR
+       ========================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="main-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group focus:outline-none" aria-label="Alcove & Ash Home">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 via-neutral-900 to-amber-600/30 border border-amber-500/30 flex items-center justify-center transition-all duration-300 group-hover:border-amber-400 group-hover:shadow-[0_0_20px_rgba(229,169,104,0.3)]">
+            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400 transition-transform duration-300 group-hover:rotate-12"></i>
+          </div>
+          <div>
+            <span class="block text-lg font-bold tracking-wider uppercase text-white font-sans">ALCOVE <span class="text-amber-400">&</span> ASH</span>
+            <span class="block text-[10px] tracking-[0.25em] text-neutral-400 uppercase -mt-1">Kitchen • Bar • Suites</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 px-4 py-1.5 rounded-full glass-panel" aria-label="Main Navigation">
+          <a href="#experiences" class="px-3.5 py-1.5 text-xs font-medium text-neutral-300 hover:text-white rounded-full transition-colors hover:bg-white/5">The Spaces</a>
+          <a href="#features" class="px-3.5 py-1.5 text-xs font-medium text-neutral-300 hover:text-white rounded-full transition-colors hover:bg-white/5">Philosophy</a>
+          <a href="#benefits" class="px-3.5 py-1.5 text-xs font-medium text-neutral-300 hover:text-white rounded-full transition-colors hover:bg-white/5">Why Stay & Dine</a>
+          <a href="#pricing" class="px-3.5 py-1.5 text-xs font-medium text-neutral-300 hover:text-white rounded-full transition-colors hover:bg-white/5">Residencies</a>
+          <a href="#faq" class="px-3.5 py-1.5 text-xs font-medium text-neutral-300 hover:text-white rounded-full transition-colors hover:bg-white/5">FAQ</a>
+        </nav>
+
+        <!-- Right Action Pill & Ambient Sound -->
+        <div class="hidden sm:flex items-center gap-3">
+          <!-- Ambient Sound Synthesizer Widget -->
+          <button id="ambient-sound-toggle" type="button" class="flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-medium bg-neutral-900/80 border border-white/10 text-neutral-300 hover:border-amber-400/50 hover:text-amber-300 transition-all cursor-pointer" title="Toggle Vinyl Lounge Soundscape">
+            <div id="audio-eq" class="flex items-end gap-0.5 h-3.5 opacity-30 paused" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <span id="sound-label" class="text-[11px] font-sans tracking-wide">Vinyl Sound • Off</span>
+          </button>
+
+          <!-- Book Pill -->
+          <button type="button" class="open-booking-modal-btn btn-shimmer flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold tracking-wide uppercase bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 hover:from-amber-300 hover:to-amber-400 transition-all shadow-lg shadow-amber-500/20 active:scale-95" data-experience="stay-and-dine">
+            <span>Reserve Table & Stay</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="flex items-center gap-2 sm:hidden">
+          <button type="button" class="open-booking-modal-btn px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-amber-400 text-neutral-950" data-experience="stay-and-dine">
+            Book
+          </button>
+          <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl bg-neutral-900 border border-white/10 text-neutral-200" aria-label="Open mobile menu" aria-expanded="false">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Menu -->
+    <div id="mobile-menu" class="hidden sm:hidden border-b border-white/10 glass-dropdown px-6 py-6 space-y-4">
+      <div class="flex flex-col space-y-3">
+        <a href="#experiences" class="mobile-nav-link text-base font-medium text-neutral-200 hover:text-amber-400 py-1">The Spaces</a>
+        <a href="#features" class="mobile-nav-link text-base font-medium text-neutral-200 hover:text-amber-400 py-1">Philosophy</a>
+        <a href="#benefits" class="mobile-nav-link text-base font-medium text-neutral-200 hover:text-amber-400 py-1">The Stay & Dine Advantage</a>
+        <a href="#pricing" class="mobile-nav-link text-base font-medium text-neutral-200 hover:text-amber-400 py-1">Packages & Pricing</a>
+        <a href="#faq" class="mobile-nav-link text-base font-medium text-neutral-200 hover:text-amber-400 py-1">Frequently Asked</a>
+      </div>
+      <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+        <button type="button" class="open-menu-modal-btn w-full py-2.5 rounded-xl border border-white/15 text-xs uppercase tracking-wider text-neutral-300 font-semibold hover:border-amber-400/50">
+          View Tasting & Cocktail Menu
+        </button>
+        <button type="button" class="open-booking-modal-btn w-full py-3 rounded-xl bg-amber-400 text-neutral-950 text-xs uppercase tracking-wider font-bold shadow-lg shadow-amber-400/20" data-experience="stay-and-dine">
+          Reserve Room or Table
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-24 sm:pt-28">
+
+    <!-- ==========================================================================
+         2. HERO SECTION
+         ========================================================================== -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <div class="max-w-6xl mx-auto w-full text-center relative z-10">
+        
+        <!-- Tech/Modern Accolade Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900/90 border border-amber-500/30 text-xs font-medium text-neutral-300 mb-8 backdrop-blur-md reveal shadow-[0_0_20px_rgba(229,169,104,0.15)]">
+          <span class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+          <span class="text-amber-300 font-semibold">Michelin Selected 2026</span>
+          <span class="text-neutral-500">•</span>
+          <span class="text-neutral-300">Only 12 Architectural Suites</span>
+        </div>
+
+        <!-- Hero Headline -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-light tracking-tight text-white mb-6 leading-[1.08] reveal reveal-delay-1">
+          Feast into the night.<br>
+          <span class="italic font-normal bg-gradient-to-r from-white via-amber-200 to-amber-400 bg-clip-text text-transparent">Wake up in serene luxury.</span>
+        </h1>
+
+        <!-- Subtitle tailored to 22-50 demographic -->
+        <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-neutral-300 font-normal leading-relaxed mb-10 reveal reveal-delay-2 font-sans">
+          An intimate downtown sanctuary where hyper-local wood-fired dining, a low-lit analog vinyl listening bar, and minimalist Japandi living converge under one roof. No cab rides home.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 reveal reveal-delay-3">
+          <button type="button" class="open-booking-modal-btn btn-shimmer w-full sm:w-auto px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 hover:from-amber-300 hover:to-amber-400 transition-all duration-300 shadow-xl shadow-amber-500/25 active:scale-95 flex items-center justify-center gap-2.5" data-experience="stay-and-dine">
+            <i data-lucide="bed-double" class="w-4 h-4 text-neutral-900"></i>
+            <span>Book Gastronomic Stay</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-900"></i>
+          </button>
+          
+          <button type="button" class="open-menu-modal-btn w-full sm:w-auto px-7 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-white bg-neutral-900/80 border border-white/15 hover:border-amber-400/50 hover:bg-neutral-800 transition-all flex items-center justify-center gap-2 backdrop-blur-md">
+            <i data-lucide="utensils-crossed" class="w-4 h-4 text-amber-400"></i>
+            <span>Explore Tasting & Drinks</span>
+          </button>
+        </div>
+
+        <!-- FLOATING RESERVATION ENGINE BAR (Conversion Focus) -->
+        <div class="glass-dropdown max-w-4xl mx-auto rounded-2xl p-4 sm:p-5 border border-white/10 reveal reveal-delay-4 subtle-glow text-left">
+          <form id="hero-reservation-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-end">
+            
+            <!-- Experience Type -->
+            <div>
+              <label for="hero-exp-select" class="block text-[11px] uppercase tracking-wider text-neutral-400 font-semibold mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-400"></i>
+                Experience
+              </label>
+              <select id="hero-exp-select" class="w-full bg-neutral-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 cursor-pointer">
+                <option value="stay-and-dine">Overnight Stay & 7-Course Dining</option>
+                <option value="dinner-table">Hearth Tasting Counter (Dinner Only)</option>
+                <option value="cocktail-lounge">Velvet Vault & Vinyl (Bar Only)</option>
+                <option value="weekend-residency">Full Weekend Gastronomic Residency</option>
+              </select>
+            </div>
+
+            <!-- Check-in / Date -->
+            <div>
+              <label for="hero-checkin" class="block text-[11px] uppercase tracking-wider text-neutral-400 font-semibold mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
+                Desired Date
+              </label>
+              <input type="date" id="hero-checkin" class="checkin-date-input w-full bg-neutral-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400">
+            </div>
+
+            <!-- Guests -->
+            <div>
+              <label for="hero-guests" class="block text-[11px] uppercase tracking-wider text-neutral-400 font-semibold mb-1.5 flex items-center gap-1.5">
+                <i data-lucide="users" class="w-3.5 h-3.5 text-amber-400"></i>
+                Party Size
+              </label>
+              <select id="hero-guests" class="w-full bg-neutral-900/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 cursor-pointer">
+                <option value="2">2 Guests (Couple / Pair)</option>
+                <option value="1">1 Guest (Solo Retreat)</option>
+                <option value="4">4 Guests (Double Date / Suite)</option>
+                <option value="6">6+ Guests (Private Alcove)</option>
+              </select>
+            </div>
+
+            <!-- Action Button -->
+            <div>
+              <button type="button" id="hero-check-availability-btn" class="btn-shimmer w-full py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 hover:from-amber-300 hover:to-amber-400 transition-all flex items-center justify-center gap-2 shadow-md shadow-amber-500/20">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Check Availability</span>
+              </button>
+            </div>
+
+          </form>
+          
+          <div class="mt-3 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between text-[11px] text-neutral-400 gap-2">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+              Direct booking privileges: complimentary welcome cocktail & late check-out
+            </span>
+            <span class="text-neutral-400">Zero booking fees • Flexible cancellation</span>
+          </div>
+        </div>
+
+        <!-- Visual Hero Showcase Grid -->
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-4 text-left reveal reveal-delay-4">
+          
+          <!-- Card 1: Dining -->
+          <div class="group relative rounded-2xl overflow-hidden border border-white/10 bg-neutral-900/40 h-64 hover-card">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Wood-fired hearth cuisine" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-amber-400 mb-1 block">Culinary Craft</span>
+              <h3 class="text-lg font-serif font-medium text-white">The Wood-Fired Hearth</h3>
+              <p class="text-xs text-neutral-300 mt-0.5 line-clamp-1">7-Course seasonal omakase & binchotan charcoal cuts</p>
+            </div>
+          </div>
+
+          <!-- Card 2: Bar -->
+          <div class="group relative rounded-2xl overflow-hidden border border-white/10 bg-neutral-900/40 h-64 hover-card">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Underground vinyl cocktail bar" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-amber-400 mb-1 block">Sound & Spirits</span>
+              <h3 class="text-lg font-serif font-medium text-white">Analog Listening Lounge</h3>
+              <p class="text-xs text-neutral-300 mt-0.5 line-clamp-1">Japanese vinyl audio rig, clear ice & smoked hinoki cocktails</p>
+            </div>
+          </div>
+
+          <!-- Card 3: Suites -->
+          <div class="group relative rounded-2xl overflow-hidden border border-white/10 bg-neutral-900/40 h-64 hover-card">
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Minimalist Japandi bedroom suite" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="text-[10px] uppercase font-bold tracking-widest text-amber-400 mb-1 block">Sanctuary</span>
+              <h3 class="text-lg font-serif font-medium text-white">The Architectural Suites</h3>
+              <p class="text-xs text-neutral-300 mt-0.5 line-clamp-1">Soundproofed micro-cement, soaking tubs & in-room vinyl</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         3. SOCIAL PROOF & CRITICAL ACCLAIM
+         ========================================================================== -->
+    <section class="py-14 border-y border-white/5 bg-neutral-950/80 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Press Logos & Quotes -->
+        <p class="text-center text-xs uppercase tracking-[0.2em] text-neutral-400 mb-8 font-semibold">Featured & Celebrated In</p>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center opacity-80 hover:opacity-100 transition-opacity">
+          
+          <div class="text-center">
+            <span class="block text-xl font-serif font-semibold tracking-wider text-white">CONDÉ NAST</span>
+            <span class="block text-[11px] text-amber-400/90 mt-1 italic">"Top 10 Global Gastronomic Stays"</span>
+          </div>
+
+          <div class="text-center">
+            <span class="block text-xl font-serif font-semibold tracking-wider text-white">ARCHITECTURAL DIGEST</span>
+            <span class="block text-[11px] text-amber-400/90 mt-1 italic">"Sensory Minimalism Perfected"</span>
+          </div>
+
+          <div class="text-center">
+            <span class="block text-xl font-serif font-semibold tracking-wider text-white">WALLPAPER*</span>
+            <span class="block text-[11px] text-amber-400/90 mt-1 italic">"Best Modern Hotel Bar 2026"</span>
+          </div>
+
+          <div class="text-center">
+            <span class="block text-xl font-serif font-semibold tracking-wider text-white">MICHELIN GUIDE</span>
+            <span class="block text-[11px] text-amber-400/90 mt-1 italic">"Remarkable Culinary Lodging"</span>
+          </div>
+
+        </div>
+
+        <!-- Stat Counters Bar -->
+        <div class="mt-12 pt-8 border-t border-white/5 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <div>
+            <span class="block text-2xl sm:text-3xl font-bold text-white font-sans">4.96<span class="text-amber-400 text-lg">/5</span></span>
+            <span class="block text-xs uppercase tracking-wider text-neutral-400 mt-1">Verified Guest Rating</span>
+          </div>
+          <div>
+            <span class="block text-2xl sm:text-3xl font-bold text-white font-sans">12</span>
+            <span class="block text-xs uppercase tracking-wider text-neutral-400 mt-1">Exclusive Suites Only</span>
+          </div>
+          <div>
+            <span class="block text-2xl sm:text-3xl font-bold text-white font-sans">3,500<span class="text-amber-400 text-lg">+</span></span>
+            <span class="block text-xs uppercase tracking-wider text-neutral-400 mt-1">Analog LPs in Library</span>
+          </div>
+          <div>
+            <span class="block text-2xl sm:text-3xl font-bold text-white font-sans">0<span class="text-amber-400 text-lg">min</span></span>
+            <span class="block text-xs uppercase tracking-wider text-neutral-400 mt-1">Commute from Bar to Bed</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         4. CORE PHILOSOPHY & PILLARS
+         ========================================================================== -->
+    <section id="features" class="py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-16 reveal">
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-2 block">Our Ethos</span>
+          <h2 class="text-3xl sm:text-5xl font-serif font-light text-white leading-tight">
+            Designed for those who savor unhurried nights and pristine mornings.
+          </h2>
+          <p class="text-neutral-300 text-base sm:text-lg mt-4 font-normal">
+            We stripped away the pretentious clutter of traditional hotels. No oversized ballrooms, no velvet ropes. Just supreme culinary craft, uncompromising acoustic acoustics, and an intimate sanctuary for deep rest.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Pillar 1 -->
+          <div class="p-8 rounded-2xl glass-panel hover-card relative overflow-hidden border border-white/5 reveal reveal-delay-1">
+            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center mb-6">
+              <i data-lucide="flame" class="w-6 h-6 text-amber-400"></i>
+            </div>
+            <h3 class="text-xl font-serif font-medium text-white mb-2.5">Ancestral Wood-Fire</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed font-sans">
+              Cooking driven by applewood, binchotan charcoal, and seasonal wild bounty. Our open kitchen turns dinner into an immersive, multi-sensory theater.
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/5 text-xs text-amber-400 font-medium flex items-center gap-1.5">
+              <span>7-Course Chef Omakase</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="p-8 rounded-2xl glass-panel hover-card relative overflow-hidden border border-white/5 reveal reveal-delay-2">
+            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center mb-6">
+              <i data-lucide="disc" class="w-6 h-6 text-amber-400"></i>
+            </div>
+            <h3 class="text-xl font-serif font-medium text-white mb-2.5">Analog Listening Bar</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed font-sans">
+              Japanese jazz kissaten culture reimagined with vacuum-tube warmth, rare Japanese whiskies, and house-clarified cocktails on custom hand-carved ice.
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/5 text-xs text-amber-400 font-medium flex items-center gap-1.5">
+              <span>Nightly Vinyl Selectors</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="p-8 rounded-2xl glass-panel hover-card relative overflow-hidden border border-white/5 reveal reveal-delay-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center mb-6">
+              <i data-lucide="moon" class="w-6 h-6 text-amber-400"></i>
+            </div>
+            <h3 class="text-xl font-serif font-medium text-white mb-2.5">Zero Friction Rest</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed font-sans">
+              Finish your final cocktail, step into the elevator, and collapse into custom Belgian linen and cloud bedding. Soundproofed architecture ensures silence.
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/5 text-xs text-amber-400 font-medium flex items-center gap-1.5">
+              <span>Elevator Commute Only</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="p-8 rounded-2xl glass-panel hover-card relative overflow-hidden border border-white/5 reveal reveal-delay-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center mb-6">
+              <i data-lucide="coffee" class="w-6 h-6 text-amber-400"></i>
+            </div>
+            <h3 class="text-xl font-serif font-medium text-white mb-2.5">Sunrise Awakening</h3>
+            <p class="text-sm text-neutral-300 leading-relaxed font-sans">
+              No rushed 10:00 AM checkout. Savor single-origin Chemex pour-overs and naturally fermented pastries in our sun-drenched rooftop solarium at your own pace.
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/5 text-xs text-amber-400 font-medium flex items-center gap-1.5">
+              <span>Extended 1:00 PM Check-Out</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         5. INTERACTIVE PRODUCT SHOWCASE (THE SPACES)
+         ========================================================================== -->
+    <section id="experiences" class="py-24 bg-neutral-950/60 border-t border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-2 block">Immersive Exploration</span>
+          <h2 class="text-3xl sm:text-5xl font-serif font-light text-white">The Four Sacred Spaces</h2>
+          <p class="text-neutral-300 text-sm sm:text-base mt-3">Select a space to explore architecture, hours, menus, and reservations.</p>
+        </div>
+
+        <!-- Interactive Tab Selectors -->
+        <div class="flex items-center justify-center gap-2 sm:gap-4 flex-wrap mb-10 reveal">
+          <button type="button" class="exp-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-neutral-800 text-amber-300 border border-amber-500/40 shadow-md cursor-pointer" data-target="hearth">
+            The Hearth Restaurant
+          </button>
+          <button type="button" class="exp-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-neutral-900/40 text-neutral-400 border border-white/5 hover:border-amber-400/30 hover:text-white cursor-pointer" data-target="vault">
+            The Velvet Vault Bar
+          </button>
+          <button type="button" class="exp-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-neutral-900/40 text-neutral-400 border border-white/5 hover:border-amber-400/30 hover:text-white cursor-pointer" data-target="suites">
+            The Minimalist Suites
+          </button>
+          <button type="button" class="exp-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 bg-neutral-900/40 text-neutral-400 border border-white/5 hover:border-amber-400/30 hover:text-white cursor-pointer" data-target="solarium">
+            The Rooftop Solarium
+          </button>
+        </div>
+
+        <!-- Dynamic Content Card Container -->
+        <div id="exp-content-card" class="glass-dropdown rounded-3xl p-6 sm:p-10 border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-300">
+          
+          <!-- Visual Media (Column 1-7) -->
+          <div class="lg:col-span-7 relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] border border-white/10 group shadow-2xl">
+            <img id="exp-image" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80" alt="Wood-fired kitchen at Alcove & Ash" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span id="exp-tag" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-neutral-900/90 text-amber-300 border border-amber-500/30 backdrop-blur-md">
+                Dinner 5:30 PM – 11:00 PM
+              </span>
+            </div>
+          </div>
+
+          <!-- Description & Details (Column 8-12) -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+            <div>
+              <span id="exp-subtitle" class="text-xs uppercase tracking-widest text-amber-400 font-semibold block mb-1">
+                Wood-Fired Gastronomy & Seasonal Tasting Counter
+              </span>
+              <h3 id="exp-title" class="text-2xl sm:text-3xl font-serif text-white font-medium">
+                The Hearth Restaurant
+              </h3>
+              <p id="exp-desc" class="text-sm text-neutral-300 leading-relaxed mt-3 font-sans">
+                Centred around a bespoke iron and brick hearth, our open kitchen transforms hyper-local ingredients using ancestral fire, fermentation, and Japanese precision. Expect 7 or 9-course seasonal tasting journeys alongside an unrestrained à la carte offering.
+              </p>
+            </div>
+
+            <!-- Dynamic Stats Grid -->
+            <div id="exp-stats" class="grid grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-neutral-900/80 border border-white/5">
+                <span class="block text-xs uppercase tracking-wider text-neutral-400 font-medium">Courses</span>
+                <span class="block text-lg font-semibold text-white mt-1">7 or 9 Course</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-neutral-900/80 border border-white/5">
+                <span class="block text-xs uppercase tracking-wider text-neutral-400 font-medium">Chef Counter</span>
+                <span class="block text-lg font-semibold text-white mt-1">14 Seats</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-neutral-900/80 border border-white/5">
+                <span class="block text-xs uppercase tracking-wider text-neutral-400 font-medium">Wine Cellar</span>
+                <span class="block text-lg font-semibold text-white mt-1">380+ Natural Bottles</span>
+              </div>
+            </div>
+
+            <!-- Feature Bullet List -->
+            <ul id="exp-features" class="space-y-2.5">
+              <li class="flex items-center gap-2.5 text-sm text-neutral-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                Live wood-fired open kitchen
+              </li>
+              <li class="flex items-center gap-2.5 text-sm text-neutral-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                Hyper-local foraged produce
+              </li>
+              <li class="flex items-center gap-2.5 text-sm text-neutral-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                Sommelier biodynamic pairings
+              </li>
+              <li class="flex items-center gap-2.5 text-sm text-neutral-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+                Secret chef table alcoves
+              </li>
+            </ul>
+
+            <!-- Actions -->
+            <div class="pt-4 border-t border-white/10 flex items-center gap-3">
+              <button type="button" class="open-booking-modal-btn btn-shimmer flex-1 py-3 px-5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 hover:from-amber-300 hover:to-amber-400 transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20" data-experience="dinner-table">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+                <span>Reserve Experience</span>
+              </button>
+              <button type="button" class="open-menu-modal-btn py-3 px-4 rounded-xl text-xs font-semibold uppercase tracking-wider text-neutral-300 bg-neutral-900 border border-white/10 hover:border-amber-400/40 hover:text-white transition-all flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+                <span>Sample Menu</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         6. THE STAY & DINE ADVANTAGE (COMPARISON & BENEFITS)
+         ========================================================================== -->
+    <section id="benefits" class="py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-2 block">The Shift</span>
+          <h2 class="text-3xl sm:text-5xl font-serif font-light text-white leading-tight">
+            Why the world's best nights end where they began.
+          </h2>
+          <p class="text-neutral-300 text-sm sm:text-base mt-4">
+            Compare the friction of an ordinary evening out against our unified gastronomic sanctuary.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-5xl mx-auto">
+          
+          <!-- Traditional Night Out (Pain Points) -->
+          <div class="p-8 rounded-3xl bg-neutral-900/30 border border-red-500/20 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs uppercase font-bold tracking-wider text-red-400">The Traditional Fragmented Night</span>
+                <i data-lucide="x-circle" class="w-5 h-5 text-red-400"></i>
+              </div>
+              <ul class="space-y-4 text-sm text-neutral-400">
+                <li class="flex items-start gap-3">
+                  <i data-lucide="x" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Rushed 90-minute table turn:</strong> Feeling nudged out before your dessert wine arrives.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="x" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Hailing cabs in the rain:</strong> 25-minute wait on the curb searching for surge-priced rides.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="x" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Loud generic bars:</strong> Jostling for overpriced watered-down drinks over deafening music.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="x" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Harsh 10:00 AM hotel alarms:</strong> Vacuum cleaners clattering in the hallway early morning.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-white/5 text-xs text-neutral-400 italic">
+              Result: Exhaustion, logistical stress, broken mood.
+            </div>
+          </div>
+
+          <!-- The Alcove & Ash Experience (Solution & Delight) -->
+          <div class="p-8 rounded-3xl glass-dropdown border border-amber-500/40 relative flex flex-col justify-between subtle-glow">
+            <div class="absolute -top-3 right-8 bg-amber-400 text-neutral-950 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
+              The Alcove & Ash Standard
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs uppercase font-bold tracking-wider text-amber-300">The Seamless Gastronomic Sanctuary</span>
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+              </div>
+              <ul class="space-y-4 text-sm text-neutral-200">
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Unrushed chef's counter:</strong> Take four hours over fire-roasted courses and cellar bottles.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Subterranean vinyl bar downstairs:</strong> Sink into bespoke leather with analog jazz & rare mezcal.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Zero cab ride friction:</strong> Ride the elevator up to your micro-cement suite and king cloud bed.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                  <span><strong>Gentle late recovery:</strong> 1:00 PM check-out, pour-overs in the greenhouse & soaking tub.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8 pt-4 border-t border-white/10 text-xs text-amber-300 font-medium">
+              Result: Pure restorative indulgence from aperitivo to sunrise.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sensory Architecture Highlights -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div class="p-6 rounded-2xl bg-neutral-900/40 border border-white/5 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-amber-400/10 text-amber-400 shrink-0">
+              <i data-lucide="volume-x" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-semibold text-white">Acoustic Isolation</h4>
+              <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Double-decoupled walls and studio-grade dampening ensure absolute quiet in every suite.</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-neutral-900/40 border border-white/5 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-amber-400/10 text-amber-400 shrink-0">
+              <i data-lucide="sun-medium" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-semibold text-white">Circadian Lighting</h4>
+              <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Warm 2200K amber evening illumination shifts gently to natural morning daylight.</p>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-neutral-900/40 border border-white/5 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-amber-400/10 text-amber-400 shrink-0">
+              <i data-lucide="sparkle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-semibold text-white">Curated Turntable in Room</h4>
+              <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Each suite features a Pro-Ject analog turntable and 10 handpicked vinyl records to set the mood.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         7. CURATED PACKAGES & DYNAMIC PRICING ENGINE
+         ========================================================================== -->
+    <section id="pricing" class="py-24 bg-neutral-950/70 border-t border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-2 block">Transparent Investment</span>
+          <h2 class="text-3xl sm:text-5xl font-serif font-light text-white">Curated Residencies</h2>
+          <p class="text-neutral-300 text-sm sm:text-base mt-3">Select your experience style or customize with private cellar pairings.</p>
+          
+          <!-- Period Toggle (Single Night vs Weekend Escapes) -->
+          <div class="inline-flex items-center gap-2 p-1.5 rounded-full bg-neutral-900 border border-white/10 mt-6">
+            <button type="button" class="stay-toggle-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40" data-period="single">
+              Single Night Escape
+            </button>
+            <button type="button" class="stay-toggle-btn px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all bg-neutral-900 text-neutral-400 border border-white/10 hover:text-white" data-period="weekend">
+              Weekend Residency (Save 12%)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Tier Pricing Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-16">
+          
+          <!-- Tier 1: Dining & Bar Only -->
+          <div class="p-8 rounded-3xl glass-panel border border-white/10 hover-card flex flex-col justify-between" data-base-price="125">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-neutral-400 font-semibold block mb-2">Walk-In / Reserved</span>
+              <h3 class="text-2xl font-serif text-white font-medium">The Evening Epicurean</h3>
+              <p class="text-xs text-neutral-400 mt-2">For neighborhood residents and culinary explorers seeking dinner & vinyl.</p>
+              
+              <div class="my-6">
+                <span class="text-4xl font-bold text-white font-sans price-value">$125</span>
+                <span class="text-xs text-neutral-400 ml-1.5 price-period">per guest</span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-neutral-300 mb-8 border-t border-white/5 pt-6">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Guaranteed Chef Counter 7-course reservation</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Priority access to Velvet Vault Vinyl Bar</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Welcome smoked hinoki aperitif included</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-neutral-500">
+                  <i data-lucide="minus" class="w-4 h-4 text-neutral-600 shrink-0"></i>
+                  <span>Overnight suite not included</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="open-booking-modal-btn w-full py-3 rounded-xl border border-white/15 text-xs uppercase tracking-wider font-bold text-white hover:border-amber-400 hover:text-amber-300 transition-all text-center" data-experience="dinner-table">
+              Reserve Dinner & Bar
+            </button>
+          </div>
+
+          <!-- Tier 2: The Signature Gastronomic Stay (Featured) -->
+          <div class="p-8 rounded-3xl glass-dropdown border-2 border-amber-500/60 hover-card flex flex-col justify-between relative subtle-glow-lg" data-base-price="395">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 text-[10px] font-extrabold uppercase tracking-widest px-4 py-1 rounded-full shadow-lg">
+              Most Popular • Complete Experience
+            </div>
+            
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold block mb-2">The Signature Stay</span>
+              <h3 class="text-2xl font-serif text-white font-medium">The Overnight Connoisseur</h3>
+              <p class="text-xs text-neutral-300 mt-2">The complete feast, late vinyl night, and serene morning retreat.</p>
+              
+              <div class="my-6">
+                <span class="text-4xl font-bold text-white font-sans price-value">$395</span>
+                <span class="text-xs text-neutral-400 ml-1.5 price-period">per night</span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-neutral-200 mb-8 border-t border-white/10 pt-6">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span><strong>Minimalist King Suite</strong> with deep soaking tub</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span><strong>2x 7-Course Wood-Fired Tasting Menus</strong> included</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Private vinyl turntable in suite + record selection</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Sunrise rooftop pour-over & sourdough breakfast</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Extended 1:00 PM late check-out privilege</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="open-booking-modal-btn btn-shimmer w-full py-3.5 rounded-xl text-xs uppercase tracking-wider font-extrabold bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 hover:from-amber-300 hover:to-amber-400 shadow-xl shadow-amber-500/25 transition-all text-center" data-experience="stay-and-dine">
+              Book Overnight Stay & Dine
+            </button>
+          </div>
+
+          <!-- Tier 3: The Full Weekend Residency -->
+          <div class="p-8 rounded-3xl glass-panel border border-white/10 hover-card flex flex-col justify-between" data-base-price="820">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-300 font-semibold block mb-2">Private Penthouse</span>
+              <h3 class="text-2xl font-serif text-white font-medium">The Master Residency</h3>
+              <p class="text-xs text-neutral-400 mt-2">Unrestricted culinary luxury, private sommelier access & sound sanctuary.</p>
+              
+              <div class="my-6">
+                <span class="text-4xl font-bold text-white font-sans price-value">$820</span>
+                <span class="text-xs text-neutral-400 ml-1.5 price-period">for 2 nights</span>
+              </div>
+
+              <ul class="space-y-3 text-xs text-neutral-300 mb-8 border-t border-white/5 pt-6">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span><strong>Top-Floor Terrace Penthouse Suite</strong> (750 sq ft)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Private Sommelier cellar tasting (4 Grand Crus)</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Dedicated Vinyl Listening Nook reserved nightly</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Unlimited in-room natural minibar & artisan snacks</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>VIP 3:00 PM check-out + private driver airport drop</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="open-booking-modal-btn w-full py-3 rounded-xl border border-white/15 text-xs uppercase tracking-wider font-bold text-white hover:border-amber-400 hover:text-amber-300 transition-all text-center" data-experience="weekend-residency">
+              Inquire Penthouse Residency
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Interactive Live Estimate Customizer -->
+        <div class="glass-dropdown rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto border border-white/10 subtle-glow">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <div>
+              <h4 class="text-lg font-serif text-white font-medium">Custom Residency Calculator</h4>
+              <p class="text-xs text-neutral-400 mt-0.5">Customize party size and sensory additions in real-time.</p>
+            </div>
+            <div class="text-right">
+              <span class="text-xs uppercase tracking-widest text-neutral-400 font-semibold block">Estimated Total</span>
+              <span id="calc-total-display" class="text-2xl sm:text-3xl font-bold text-amber-300 font-sans">$395</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            
+            <!-- Guests Slider -->
+            <div>
+              <div class="flex justify-between text-xs text-neutral-300 mb-2">
+                <span class="font-medium">Number of Guests</span>
+                <span id="calc-guests-display" class="text-amber-400 font-semibold">2 Guests</span>
+              </div>
+              <input type="range" id="calc-guests-range" min="1" max="4" value="2" class="w-full cursor-pointer">
+              <div class="flex justify-between text-[10px] text-neutral-400 mt-1">
+                <span>1 Guest (Solo)</span>
+                <span>2 Guests</span>
+                <span>3 Guests</span>
+                <span>4 Guests (Suite Max)</span>
+              </div>
+            </div>
+
+            <!-- Add-ons Checkboxes -->
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900/60 border border-white/5 hover:border-amber-500/30 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="calc-addon-wine" class="rounded accent-amber-400 w-4 h-4">
+                  <span class="text-xs text-neutral-200">Natural & Biodynamic Wine Pairing</span>
+                </div>
+                <span class="text-xs text-amber-400 font-medium">+$65/pp</span>
+              </label>
+
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900/60 border border-white/5 hover:border-amber-500/30 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="calc-addon-vinyl" class="rounded accent-amber-400 w-4 h-4">
+                  <span class="text-xs text-neutral-200">Private Vault Vinyl Booth & Masterclass</span>
+                </div>
+                <span class="text-xs text-amber-400 font-medium">+$45</span>
+              </label>
+
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-neutral-900/60 border border-white/5 hover:border-amber-500/30 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" id="calc-addon-spa" class="rounded accent-amber-400 w-4 h-4">
+                  <span class="text-xs text-neutral-200">Botanical Herbal Bath & Body Ritual</span>
+                </div>
+                <span class="text-xs text-amber-400 font-medium">+$90/pp</span>
+              </label>
+            </div>
+
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span id="calc-breakdown-display" class="text-xs text-neutral-400">
+              Includes 1 Suite (1 Night), 2x 7-Course Dining & Selected Experiences
+            </span>
+            <button type="button" class="open-booking-modal-btn px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-amber-400 text-neutral-950 hover:bg-amber-300 transition-all shrink-0">
+              Lock In This Reservation
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         8. TESTIMONIALS & GUEST EXPERIENCES
+         ========================================================================== -->
+    <section class="py-24 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 reveal">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-2 block">Guest Chronicles</span>
+            <h2 class="text-3xl sm:text-5xl font-serif font-light text-white">Moments Lived & Remembered</h2>
+          </div>
+          
+          <!-- Slider Nav Controls -->
+          <div class="flex items-center gap-2 mt-4 sm:mt-0">
+            <button id="prev-testimonial" type="button" class="p-2.5 rounded-full border border-white/10 bg-neutral-900 text-neutral-300 hover:border-amber-400 hover:text-white transition-all" aria-label="Previous Testimonial">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button id="next-testimonial" type="button" class="p-2.5 rounded-full border border-white/10 bg-neutral-900 text-neutral-300 hover:border-amber-400 hover:text-white transition-all" aria-label="Next Testimonial">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slider Container -->
+        <div class="relative min-h-[300px]">
+          
+          <!-- Slide 1 -->
+          <div class="testimonial-slide glass-dropdown rounded-3xl p-8 sm:p-12 border border-white/10 transition-opacity duration-500">
+            <div class="flex items-center gap-1 text-amber-400 mb-6">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <span class="text-xs text-neutral-400 ml-2 font-mono">5.0 / 5.0</span>
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl font-serif font-light text-neutral-100 leading-relaxed italic">
+              "The single best evening my partner and I have experienced in five years. We spent three hours watching chef cook over embers, went downstairs for smoky hinoki negronis while listening to Miles Davis on vinyl, and simply walked up to our suite. No uber, no stress. Perfection."
+            </p>
+            <div class="mt-8 flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Elena Vance" class="w-12 h-12 rounded-full object-cover border border-amber-400/30">
+              <div>
+                <h4 class="text-sm font-semibold text-white font-sans">Elena Vance, 31</h4>
+                <p class="text-xs text-neutral-400">Design Director, San Francisco • Stayed in Suite 04</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide glass-dropdown rounded-3xl p-8 sm:p-12 border border-white/10 transition-opacity duration-500 hidden">
+            <div class="flex items-center gap-1 text-amber-400 mb-6">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <span class="text-xs text-neutral-400 ml-2 font-mono">5.0 / 5.0</span>
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl font-serif font-light text-neutral-100 leading-relaxed italic">
+              "As an audio engineer, I was skeptical about a hotel listening bar. But their McIntosh tubes, Tannoy speakers, and selector curation are legit audiophile grade. The natural wine list rivals Copenhagen's best bistros. Worth every single dollar."
+            </p>
+            <div class="mt-8 flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Marcus Thorne" class="w-12 h-12 rounded-full object-cover border border-amber-400/30">
+              <div>
+                <h4 class="text-sm font-semibold text-white font-sans">Marcus Thorne, 38</h4>
+                <p class="text-xs text-neutral-400">Music Producer & Sommelier, Brooklyn • Weekend Residency</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide glass-dropdown rounded-3xl p-8 sm:p-12 border border-white/10 transition-opacity duration-500 hidden">
+            <div class="flex items-center gap-1 text-amber-400 mb-6">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <span class="text-xs text-neutral-400 ml-2 font-mono">5.0 / 5.0</span>
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl font-serif font-light text-neutral-100 leading-relaxed italic">
+              "The Japanese-minimalist aesthetic is so refreshing after cookie-cutter luxury chains. The cast-iron soaking tub, the cloud mattress, and having morning pour-overs in the greenhouse solarium left us feeling recharged for weeks."
+            </p>
+            <div class="mt-8 flex items-center gap-4">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80" alt="Aria & David Chen" class="w-12 h-12 rounded-full object-cover border border-amber-400/30">
+              <div>
+                <h4 class="text-sm font-semibold text-white font-sans">Aria & David Chen, 29 & 32</h4>
+                <p class="text-xs text-neutral-400">Founders, Austin • Anniversary Stay</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Slider Dots -->
+        <div class="flex items-center justify-center gap-2 mt-6">
+          <button class="testimonial-dot h-2 rounded-full bg-amber-400 w-8 transition-all cursor-pointer" aria-label="Slide 1"></button>
+          <button class="testimonial-dot h-2 rounded-full bg-neutral-700 w-2.5 transition-all cursor-pointer" aria-label="Slide 2"></button>
+          <button class="testimonial-dot h-2 rounded-full bg-neutral-700 w-2.5 transition-all cursor-pointer" aria-label="Slide 3"></button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         9. FREQUENTLY ASKED QUESTIONS (ACCORDION)
+         ========================================================================== -->
+    <section id="faq" class="py-24 bg-neutral-950/60 border-t border-white/5 relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-16 reveal">
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-semibold mb-2 block">Clear Answers</span>
+          <h2 class="text-3xl sm:text-5xl font-serif font-light text-white">Frequently Asked Questions</h2>
+          <p class="text-neutral-300 text-sm sm:text-base mt-3">Everything you need to know about dining, drinking, and staying with us.</p>
+        </div>
+
+        <div class="space-y-4">
+          
+          <!-- Q1 -->
+          <div class="faq-item p-6 rounded-2xl glass-panel border border-white/5 hover:border-amber-500/30 transition-colors">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left focus:outline-none" aria-expanded="false">
+              <span class="text-base sm:text-lg font-medium text-white">Do I have to stay overnight to dine at The Hearth or drink at the bar?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-300 shrink-0 ml-4"></i>
+            </button>
+            <div class="faq-answer mt-0">
+              <p class="text-sm text-neutral-300 leading-relaxed pt-4 border-t border-white/5 font-sans">
+                No, our Hearth Restaurant and Velvet Vault Listening Bar warmly welcome neighborhood diners and evening guests! However, our 12 overnight suites book up quickly, and overnight guests receive guaranteed chef counter dining seats, complimentary welcome cocktails, and priority access to the vinyl bar.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item p-6 rounded-2xl glass-panel border border-white/5 hover:border-amber-500/30 transition-colors">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left focus:outline-none" aria-expanded="false">
+              <span class="text-base sm:text-lg font-medium text-white">What are the kitchen and cocktail bar operating hours?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-300 shrink-0 ml-4"></i>
+            </button>
+            <div class="faq-answer mt-0">
+              <p class="text-sm text-neutral-300 leading-relaxed pt-4 border-t border-white/5 font-sans">
+                The Hearth serves dinner from 5:30 PM to 11:00 PM Tuesday through Sunday. The Velvet Vault Listening Bar is open nightly from 5:00 PM to 2:00 AM. Our Rooftop Solarium serves morning pour-overs and sourdough from 7:30 AM to 12:00 PM, followed by afternoon spritzes from 3:00 PM to 6:30 PM.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item p-6 rounded-2xl glass-panel border border-white/5 hover:border-amber-500/30 transition-colors">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left focus:outline-none" aria-expanded="false">
+              <span class="text-base sm:text-lg font-medium text-white">Can the kitchen accommodate dietary allergies and plant-based preferences?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-300 shrink-0 ml-4"></i>
+            </button>
+            <div class="faq-answer mt-0">
+              <p class="text-sm text-neutral-300 leading-relaxed pt-4 border-t border-white/5 font-sans">
+                Yes. With 48 hours notice, our culinary team designs dedicated bespoke pescatarian, vegetarian, gluten-free, and vegan iterations of our tasting menus using hyper-local foraged produce and house-made koji fermentations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item p-6 rounded-2xl glass-panel border border-white/5 hover:border-amber-500/30 transition-colors">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left focus:outline-none" aria-expanded="false">
+              <span class="text-base sm:text-lg font-medium text-white">What is your check-in, check-out, and cancellation policy?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-300 shrink-0 ml-4"></i>
+            </button>
+            <div class="faq-answer mt-0">
+              <p class="text-sm text-neutral-300 leading-relaxed pt-4 border-t border-white/5 font-sans">
+                Standard check-in begins at 3:00 PM. Our standard check-out is an unhurried 1:00 PM (no 10:00 AM rush). Cancellations made up to 72 hours before arrival receive a full refund with zero penalty fees. Direct bookings include 100% complimentary date rescheduling.
+              </p>
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item p-6 rounded-2xl glass-panel border border-white/5 hover:border-amber-500/30 transition-colors">
+            <button type="button" class="faq-btn w-full flex items-center justify-between text-left focus:outline-none" aria-expanded="false">
+              <span class="text-base sm:text-lg font-medium text-white">Is valet parking and EV charging available on site?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-300 shrink-0 ml-4"></i>
+            </button>
+            <div class="faq-answer mt-0">
+              <p class="text-sm text-neutral-300 leading-relaxed pt-4 border-t border-white/5 font-sans">
+                Yes. We offer secure underground valet parking with four complimentary Level 2 Tesla / universal EV charging stalls available exclusively for dining and overnight guests.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         10. CALL TO ACTION (CONVERSION HERO)
+         ========================================================================== -->
+    <section class="py-24 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="relative rounded-3xl overflow-hidden glass-dropdown p-8 sm:p-14 lg:p-20 border border-amber-500/30 text-center subtle-glow-lg">
+          
+          <!-- Background image accent -->
+          <div class="absolute inset-0 opacity-20 bg-cover bg-center pointer-events-none" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80');"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0c]/80 via-[#0a0a0c]/95 to-[#0a0a0c] pointer-events-none"></div>
+
+          <div class="relative z-10 max-w-2xl mx-auto">
+            <span class="text-xs uppercase tracking-[0.25em] text-amber-400 font-bold mb-4 block">Limited To 12 Suites</span>
+            
+            <h2 class="text-3xl sm:text-5xl md:text-6xl font-serif font-light text-white leading-tight mb-6">
+              Your seat is poured.<br>
+              <span class="italic text-amber-300">Your bed is made.</span>
+            </h2>
+
+            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed mb-10 font-sans">
+              Weekend dates typically fill 3 to 4 weeks ahead. Reserve your overnight gastronomic escape directly to lock in our resident privileges and complimentary cellar bottle.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button type="button" class="open-booking-modal-btn btn-shimmer w-full sm:w-auto px-8 py-4 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 hover:from-amber-300 hover:to-amber-400 transition-all shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2" data-experience="stay-and-dine">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Reserve Overnight & Dining</span>
+              </button>
+
+              <button type="button" class="open-menu-modal-btn w-full sm:w-auto px-7 py-4 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-neutral-900 border border-white/15 hover:border-amber-400/50 hover:bg-neutral-800 transition-all flex items-center justify-center gap-2">
+                <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+                <span>View Cocktail & Wine List</span>
+              </button>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-400">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                Guaranteed Best Rate Directly
+              </span>
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+                Instant Digital Confirmation
+              </span>
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="phone" class="w-4 h-4 text-neutral-400"></i>
+                Concierge: +1 (555) 842-9900
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==========================================================================
+       11. FOOTER
+       ========================================================================== -->
+  <footer class="bg-neutral-950 border-t border-white/5 pt-16 pb-12 relative z-10 text-neutral-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+        
+        <!-- Brand & Manifesto (Col 1-2) -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-500/30 flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <span class="text-base font-bold tracking-wider uppercase text-white font-sans">ALCOVE & ASH</span>
+          </div>
+          <p class="text-xs text-neutral-300 leading-relaxed font-sans max-w-sm">
+            A 12-suite gastronomic sanctuary in the heart of the arts district. Wood-fired seasonal kitchen, underground analog vinyl listening lounge, and minimalist Japandi living.
+          </p>
+          <div class="text-xs text-neutral-400 space-y-1">
+            <p>418 St. Jude Mews, Historic Arts District</p>
+            <p>Concierge & Reservations: stay@alcoveandash.com</p>
+          </div>
+        </div>
+
+        <!-- Col 3: The Spaces -->
+        <div>
+          <h4 class="text-xs uppercase font-bold tracking-widest text-white mb-4">The Spaces</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-300">
+            <li><a href="#experiences" class="hover:text-amber-300 transition-colors">The Hearth Restaurant</a></li>
+            <li><a href="#experiences" class="hover:text-amber-300 transition-colors">The Velvet Vault Vinyl Bar</a></li>
+            <li><a href="#experiences" class="hover:text-amber-300 transition-colors">The 12 Minimalist Suites</a></li>
+            <li><a href="#experiences" class="hover:text-amber-300 transition-colors">The Rooftop Solarium</a></li>
+            <li><button type="button" class="open-menu-modal-btn text-amber-400 hover:underline">Seasonal Menus</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Hours & Access -->
+        <div>
+          <h4 class="text-xs uppercase font-bold tracking-widest text-white mb-4">Hours of Rest & Dining</h4>
+          <ul class="space-y-2 text-xs text-neutral-300">
+            <li><strong class="text-white">Kitchen:</strong> 5:30 PM – 11:00 PM</li>
+            <li><strong class="text-white">Listening Bar:</strong> 5:00 PM – 2:00 AM</li>
+            <li><strong class="text-white">Solarium Cafe:</strong> 7:30 AM – 12:00 PM</li>
+            <li><strong class="text-white">Guest Suites:</strong> 24/7 Concierge</li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Newsletter ("The Dispatch") -->
+        <div>
+          <h4 class="text-xs uppercase font-bold tracking-widest text-white mb-4">The Dispatch</h4>
+          <p class="text-xs text-neutral-300 mb-3 leading-relaxed">
+            Secret cellar releases, vinyl selector line-ups, and early suite access sent twice monthly.
+          </p>
+          <form id="newsletter-form" class="space-y-2">
+            <input type="email" placeholder="Enter your email" required class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-neutral-500 focus:border-amber-400">
+            <button type="submit" class="w-full py-2 px-3 rounded-xl bg-neutral-800 border border-white/10 text-xs font-semibold text-neutral-200 hover:text-white hover:border-amber-400/50 transition-colors">
+              Subscribe to The Dispatch
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-4">
+        <p>&copy; 2026 Alcove & Ash Hospitality Group. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Stay</a>
+          <a href="#" class="hover:text-white transition-colors">Accessibility Statement</a>
+          <a href="#" class="hover:text-white transition-colors">Instagram</a>
+          <a href="#" class="hover:text-white transition-colors">Spotify Playlist</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ==========================================================================
+       12. INTERACTIVE RESERVATION MODAL
+       ========================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-dropdown rounded-3xl p-6 sm:p-8 max-w-xl w-full border border-white/15 relative max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close button -->
+      <button id="close-booking-modal" type="button" class="absolute top-5 right-5 p-2 rounded-full bg-neutral-900/80 text-neutral-400 hover:text-white border border-white/10 hover:border-white/30 transition-all" aria-label="Close Reservation Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Booking Form -->
+      <form id="booking-form" class="space-y-5">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold block mb-1">Direct Reservation</span>
+          <h3 class="text-2xl font-serif text-white font-medium">Reserve Your Table & Stay</h3>
+          <p class="text-xs text-neutral-400 mt-1">Select your dates and experience. Direct guests enjoy priority placement and welcome drinks.</p>
+        </div>
+
+        <!-- Experience Selection -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Selected Experience</label>
+          <select id="modal-experience-select" class="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:border-amber-400 cursor-pointer">
+            <option value="stay-and-dine">Overnight Gastronomic Stay (Suite + 2x 7-Course Dinner)</option>
+            <option value="dinner-table">Hearth Restaurant Tasting Counter (Dinner Only)</option>
+            <option value="cocktail-lounge">The Velvet Vault & Listening Bar Booth</option>
+            <option value="weekend-residency">Full Weekend Penthouse Residency (2 Nights)</option>
+          </select>
+        </div>
+
+        <!-- Dates Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Check-In / Date</label>
+            <input type="date" id="modal-checkin" class="checkin-date-input w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400" required>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Check-Out Date</label>
+            <input type="date" id="modal-checkout" class="checkout-date-input w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400">
+          </div>
+        </div>
+
+        <!-- Party Size & Room Tier -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Guests</label>
+            <select id="modal-guests" class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 cursor-pointer">
+              <option value="2">2 Guests</option>
+              <option value="1">1 Guest</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Suite Preference</label>
+            <select class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400 cursor-pointer">
+              <option>King Suite with Cast-Iron Tub</option>
+              <option>Loft Suite with Vinyl Turntable</option>
+              <option>Terrace Penthouse (Top Floor)</option>
+              <option>No Room (Dinner / Bar Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="space-y-3 pt-2">
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Primary Guest Name</label>
+            <input type="text" placeholder="e.g. Julian Hayes" required class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Email Address</label>
+              <input type="email" placeholder="name@domain.com" required class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400">
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Phone Number</label>
+              <input type="tel" placeholder="+1 (555) 000-0000" required class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-amber-400">
+            </div>
+          </div>
+        </div>
+
+        <!-- Dietary / Special Notes -->
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-neutral-300 font-semibold mb-1.5">Dietary Notes or Musical Preferences</label>
+          <textarea rows="2" placeholder="e.g. Gluten allergy, celebrating 5th anniversary, preference for modal jazz on in-room turntable" class="w-full bg-neutral-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white focus:border-amber-400 resize-none"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-shimmer w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 hover:from-amber-300 hover:to-amber-400 transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2">
+          <span>Confirm & Lock In Reservation</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+        <p class="text-[11px] text-neutral-400 text-center">
+          No charge today. Free cancellation up to 72 hours prior to arrival.
+        </p>
+      </form>
+
+      <!-- Success State (Shown after submit) -->
+      <div id="booking-success-state" class="hidden text-center py-8 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 mx-auto flex items-center justify-center">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-2xl font-serif text-white font-medium">Reservation Requested!</h3>
+        <p class="text-sm text-neutral-300 max-w-md mx-auto leading-relaxed">
+          Your request has been received by our head concierge. A detailed itinerary with your table booking, suite confirmation, and check-in details has been sent to your email.
+        </p>
+        <div class="p-4 rounded-xl bg-neutral-900/80 border border-white/10 max-w-xs mx-auto text-xs text-neutral-400 font-mono">
+          Ref: #ASH-2026-9814<br>
+          Status: Confirmed Direct
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==========================================================================
+       13. INTERACTIVE MENU PREVIEW MODAL
+       ========================================================================== -->
+  <div id="menu-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-dropdown rounded-3xl p-6 sm:p-8 max-w-2xl w-full border border-white/15 relative max-h-[90vh] overflow-y-auto">
+      
+      <button id="close-menu-modal" type="button" class="absolute top-5 right-5 p-2 rounded-full bg-neutral-900/80 text-neutral-400 hover:text-white border border-white/10 hover:border-white/30 transition-all" aria-label="Close Menu Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div>
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold block mb-1">Seasonal Offerings</span>
+        <h3 class="text-2xl font-serif text-white font-medium">Culinary & Libations Preview</h3>
+        <p class="text-xs text-neutral-400 mt-1">Hyper-local wood-fired cooking, biodynamic natural wines, and Japanese analog bar mixology.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-2 mt-6 mb-6 overflow-x-auto pb-1">
+        <button type="button" class="menu-category-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0" data-category="tasting">
+          Chef's Tasting Menu
+        </button>
+        <button type="button" class="menu-category-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all bg-neutral-800/80 text-neutral-400 border border-white/5 hover:text-white shrink-0" data-category="cocktails">
+          Vinyl Bar Cocktails
+        </button>
+        <button type="button" class="menu-category-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase transition-all bg-neutral-800/80 text-neutral-400 border border-white/5 hover:text-white shrink-0" data-category="cellar">
+          Natural Wine Cellar
+        </button>
+      </div>
+
+      <!-- Menu Items List -->
+      <div id="menu-items-list" class="space-y-3">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
+        <span class="text-xs text-neutral-400">Menus rotate weekly based on foraged harvests.</span>
+        <button type="button" class="open-booking-modal-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-amber-400 text-neutral-950 hover:bg-amber-300 transition-all" data-experience="dinner-table">
+          Reserve This Menu
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide Icons
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
